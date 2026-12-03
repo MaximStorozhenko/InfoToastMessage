@@ -5,8 +5,50 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:InfoToastMessage.Demo"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="MainWindow" SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen" Background="#F3F4F6">
+    
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
+        <StackPanel Grid.Row="0" Margin="0 0 0 25">
+            <TextBlock Text="InfoToastMessage"
+                       FontSize="26" FontWeight="SemiBold" Foreground="#252525"/>
+
+            <TextBlock Text="WPF toast notification library demo"
+                       FontSize="14" Foreground="#777777" Margin="0 5 0 0"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" Text="Notification types" Margin="0 0 0 12"
+                   FontSize="16" FontWeight="SemiBold" Foreground="#333333"/>
+
+        <UniformGrid Grid.Row="2" Columns="2" Rows="2" Margin="0 0 0 20">
+
+            <Button Content="Success"
+                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Click="SuccessButton_Click"/>
+
+            <Button Content="Information"
+                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Click="InfoButton_Click"/>
+
+            <Button Content="Warning"
+                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Click="WarningButton_Click"/>
+
+            <Button Content="Error"
+                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Click="ErrorButton_Click"/>
+        </UniformGrid>
+
+        <Button Grid.Row="3" Content="Close all notifications"
+                Height="40" FontSize="14"
+                Click="CloseAllButton_Click"/>
+        
     </Grid>
 </Window>
