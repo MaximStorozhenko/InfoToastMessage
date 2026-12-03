@@ -14,6 +14,8 @@ namespace InfoToastMessageWPF.Services
 
         private readonly List<ToastEntry> notifications = [];
 
+        private bool isClosingAll;
+
         internal void ShowToast(ToastOptions options)
         {
             Guid id = Guid.NewGuid();
@@ -37,9 +39,18 @@ namespace InfoToastMessageWPF.Services
 
         internal void CloseAll()
         {
-            foreach (ToastEntry entry in notifications.ToList())
+            isClosingAll = true;
+
+            try
             {
-                entry.Window.Close();
+                foreach (ToastEntry entry in notifications.ToList())
+                {
+                    entry.Window.Close();
+                }
+            }
+            finally
+            {
+                isClosingAll = false;
             }
         }
 
@@ -64,7 +75,8 @@ namespace InfoToastMessageWPF.Services
 
             notifications.Remove(entry);
 
-            PositionNotifications(entry.Options.Location);
+            if(!isClosingAll)
+                PositionNotifications(entry.Options.Location);
         }
 
         private void PositionNotifications(ToastLocation location)

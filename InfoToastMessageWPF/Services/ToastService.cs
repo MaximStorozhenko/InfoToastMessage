@@ -21,10 +21,20 @@ namespace InfoToastMessageWPF.Services
 
         private ToastService()
         {
-            dispatcher = Application.Current?.Dispatcher
+            var application = Application.Current
                 ?? throw new InvalidOperationException("InfoToastMessage requires an initialized WPF application.");
 
+            dispatcher = application.Dispatcher;
+            
             toastManager = new ToastManager();
+
+            if (application.MainWindow is not null)
+                application.MainWindow.Closed += MainWindow_Closed;
+        }
+
+        private void MainWindow_Closed(object? sender, EventArgs e)
+        {
+            toastManager.CloseAll();
         }
 
         /// <summary>
