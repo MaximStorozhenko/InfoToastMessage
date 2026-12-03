@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:InfoToastMessage.Demo"
         mc:Ignorable="d"
         Title="MainWindow" SizeToContent="WidthAndHeight"
-        WindowStartupLocation="CenterScreen" Background="#F3F4F6">
+        WindowStartupLocation="CenterScreen" Background="#F3F4F6" Height="509">
     
     <Grid Margin="30">
         <Grid.RowDefinitions>
@@ -27,23 +27,39 @@
         <TextBlock Grid.Row="1" Text="Notification types" Margin="0 0 0 12"
                    FontSize="16" FontWeight="SemiBold" Foreground="#333333"/>
 
-        <UniformGrid Grid.Row="2" Columns="2" Rows="2" Margin="0 0 0 20">
+        <UniformGrid Grid.Row="2" Columns="2" Rows="4" Margin="0 0 0 20">
 
             <Button Content="Success"
-                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Margin="5" Height="45" Width="150" FontSize="15"
                     Click="SuccessButton_Click"/>
 
             <Button Content="Information"
-                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Margin="5" Height="45" Width="150" FontSize="15"
                     Click="InfoButton_Click"/>
 
             <Button Content="Warning"
-                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Margin="5" Height="45" Width="150" FontSize="15"
                     Click="WarningButton_Click"/>
 
             <Button Content="Error"
-                    Margin="5" Height="55" Width="150" FontSize="15"
+                    Margin="5" Height="45" Width="150" FontSize="15"
                     Click="ErrorButton_Click"/>
+
+            <Button Content="Custom title"
+                    Margin="5" Height="45" Width="150" FontSize="15"
+                    Click="CustomTitleButton_Click"/>
+
+            <Button Content="Persistent toast"
+                    Margin="5" Height="45" Width="150" FontSize="15"
+                    Click="PersistentToastButton_Click"/>
+
+            <Button Content="Test all corners"
+                    Margin="5" Height="45" Width="150" FontSize="15"
+                    Click="AllCornersButton_Click"/>
+
+            <Button Content="Test stacking"
+                    Margin="5" Height="45" Width="150" FontSize="15"
+                    Click="StackingButton_Click"/>
         </UniformGrid>
 
         <Button Grid.Row="3" Content="Close all notifications"

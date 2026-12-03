@@ -61,7 +61,8 @@ namespace InfoToastMessageWPF.ViewModels
 
             Icon = GetIcon(options.Type);
 
-            if(options.Duration is TimeSpan duration)
+            if(options.Duration is TimeSpan duration
+                && duration > TimeSpan.Zero)
             {
                 closeTimer = new DispatcherTimer
                 {
