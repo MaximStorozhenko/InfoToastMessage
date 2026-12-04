@@ -10,14 +10,35 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Resources\icon_error.png" />
+    <None Remove="Resources\icon_info.png" />
+    <None Remove="Resources\icon_success.png" />
+    <None Remove="Resources\icon_warning.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Controls\" />
-    <Folder Include="Models\" />
     <Folder Include="Properties\" />
     <Folder Include="Themes\" />
-    <Folder Include="Resources\" />
-    <Folder Include="Views\" />
-    <Folder Include="ViewModels\" />
-    <Folder Include="Services\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\icon_error.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\icon_info.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\icon_success.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\icon_warning.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
 </Project>
